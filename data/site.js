@@ -20,7 +20,7 @@ window.PORTFOLIO = {
         "AI는 읽고 사람이 결정하는 주문 메일 업무 도구를 팀장으로 만들어 배포했습니다.",
         "공구 사진을 AI로 분석하는 ToolWithMe를 웹으로 AWS에 배포하고 Android 앱으로 Google Play에 출시했습니다.",
       ],
-      order: ["noti", "contest", "veriorder", "agentpool", "steel", "tw-web", "tw-mobile"],
+      order: ["noti", "contest", "ieum", "veriorder", "agentpool", "steel", "tw-web", "tw-mobile"],
       debug: ["veriorder-gmail", "agentpool-format", "noti-hallucination"],
     },
     {
@@ -32,8 +32,8 @@ window.PORTFOLIO = {
         "AI는 읽고 코드는 계산하고 사람이 결정하는 주문 메일 업무 도구를 팀장으로 만들었습니다.",
         "13개 현업 부서의 업무 프로세스를 분석해 AI 적용 과제 6건을 도출하고 PoC까지 구체화했습니다.",
       ],
-      order: ["agentpool", "noti", "veriorder", "contest", "tw-web", "tw-mobile"],
-      debug: ["agentpool-format", "noti-hallucination", "veriorder-mail-purpose"],
+      order: ["agentpool", "ieum", "noti", "veriorder", "contest", "tw-web", "tw-mobile"],
+      debug: ["agentpool-format", "ieum-speed", "noti-hallucination"],
     },
     {
       id: "data",
