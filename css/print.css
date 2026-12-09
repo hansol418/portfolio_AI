@@ -30,7 +30,7 @@
   .debug { grid-template-columns: repeat(3, 1fr); }
   .records { grid-template-columns: 1fr 1fr; }
   .label, .facts dt, .d-solve dt, .skills dt { font-family: var(--f-sans); letter-spacing: 0; }
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+  .gallery { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
   .gallery--phone { grid-template-columns: repeat(4, 1fr); }
   .gallery li, .d-ch { break-inside: avoid; }
   .d-ch { grid-template-columns: 22mm 1fr; }
@@ -105,7 +105,8 @@
   .rows li, .skills div { grid-template-columns: 34mm 1fr; break-inside: avoid; }
   .records > div { break-inside: avoid; }
   /* 상세 페이지: 화면 모음(길어서 어차피 넘어감)을 뺀 카드는 통째로 넘긴다 */
-  .d-card:not(:has(.gallery)) { break-inside: avoid; }
+  /* 카드를 통째로 넘기면 쪽 아래가 비므로 문단 단위로만 넘긴다 */
+  .d-card p, .d-card li, .flow { break-inside: avoid; }
   /* 끝의 화면용 아래 여백이 빈 쪽을 만들고, 섹션 간격이 커서 카드가 한 줄씩 넘치므로 줄인다 */
   .detail { padding-block: 0; }
   .d-sec { padding-top: 5mm; }
@@ -197,4 +198,82 @@
   html.print-full:has(#scenes > .scene:nth-child(7)) .dbg { padding: 3mm 4mm; grid-template-columns: 46mm 1fr; }
   html.print-full:has(#scenes > .scene:nth-child(7)) .dbg__steps { font-size: 8.5pt; line-height: 1.4; }
   html.print-full:has(#scenes > .scene:nth-child(7)) .dbg__steps li { padding: 0.8mm 0; }
+}
+@media print {
+  /* 제출용 PDF(?print=submit): 표지 다음에 상세 PDF가 들어가고, 이어서 그 외 프로젝트와 02~06 섹션이 쪽을 나누지 않고 이어진다 */
+  .print-submit #scenes, .print-submit #others-title { display: none !important; }
+  .print-submit #debug, .print-submit #build, .print-submit #story, .print-submit #records { break-before: auto; }
+  .print-submit #projects { break-before: page; }
+  .print-submit .section { padding-block: 7mm 0; }
+  .print-submit #projects { padding-top: 0; }
+}
+@media print {
+  /* 상세 PDF: 섹션 간격을 줄여 마지막 쪽에 한두 줄만 넘어가는 일을 막는다 */
+  .d-sec { padding-top: 3.5mm; }
+  .d-sec > h2 { font-size: 14pt; margin-bottom: 2mm; }
+  .d-card, .d-ch { padding: 4mm; }
+  .d-head h1 { font-size: 24pt; }
+  .gallery figcaption { font-size: 8pt; line-height: 1.35; }
+  /* 제출용: 성장, 기록을 조여 연락처가 기록 쪽 아래에 붙게 한다 */
+  .print-submit .timeline li { padding-bottom: 1.5mm; }
+  .print-submit .timeline p { font-size: 9pt; line-height: 1.4; }
+  .print-submit .rows li, .print-submit .skills div { padding: 0.6mm 0; font-size: 9pt; }
+  .print-submit .contact { margin-top: 4mm; padding-top: 3mm; }
+}
+@media print {
+  .d-ch { font-size: 9.5pt; line-height: 1.45; }
+  .d-steps div { padding-block: 1mm; }
+}
+@media print {
+  /* 긴 글 카드는 쪽 경계에서 상자가 갈라져 잘려 보이므로 인쇄에서는 상자 없이 글만 흐르게 한다 */
+  .d-card { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0; }
+  .d-card .flow { break-inside: avoid; }
+  /* 짧은 카드는 상자를 두고 통째로 넘긴다 */
+  .d-ch, .d-metrics, .dbg, .other, .records > div { break-inside: avoid; }
+  .d-sec { break-inside: auto; }
+}
+@media print {
+  .d-tech-line { display: block; }
+  #tech { display: none !important; }
+}
+@media print {
+  .d-ch { line-height: 1.38; padding: 3.5mm 4mm; }
+  .d-steps div { padding-block: 0.6mm; }
+  .d-ch h3 { margin-bottom: 1.5mm; }
+}
+@media print {
+  /* 섹션은 쪽에서 갈라지지 않게 통째로 넘긴다. 카드가 여러 장인 문제 해결만 카드 사이에서 넘긴다 */
+  .d-sec:not(#solve) { break-inside: avoid; }
+  #solve > h2 { break-after: avoid; }
+  .print-submit #build .steps, .print-submit .timeline { break-inside: avoid; }
+}
+@media print {
+  .gallery:not(.gallery--phone) { grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .gallery figcaption { font-size: 7.5pt; }
+}
+@media print {
+  /* 제출용: 고른 화면만 2열로 크게 */
+  .print-big .gallery:not(.gallery--phone) { grid-template-columns: repeat(2, 1fr); gap: 4mm; }
+  .print-big .gallery figcaption { font-size: 9pt; }
+}
+@media print {
+  /* 좁은 화면 규칙(project.css 900px 이하: 홀수 칸 세로선 제거)이 인쇄 폭에도 걸리므로, 상세 숫자 칸은 4칸마다 줄 첫 칸만 선을 뺀다 */
+  .d-metrics .metrics .metric { padding-left: 3mm; border-left: 1px solid var(--c-line); }
+  .d-metrics .metrics .metric:nth-child(4n+1) { padding-left: 0; border-left: 0; }
+}
+@media print {
+  /* 숫자가 5칸이면 4칸 + 1칸으로 꺾이지 않게 한 줄에 5칸으로 */
+  .d-metrics .metrics:has(> .metric:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .d-metrics .metrics:has(> .metric:nth-child(5)) .metric:nth-child(4n+1) { padding-left: 3mm; border-left: 1px solid var(--c-line); }
+  .d-metrics .metrics:has(> .metric:nth-child(5)) .metric:first-child { padding-left: 0; border-left: 0; }
+  .d-metrics .metrics:has(> .metric:nth-child(5)) .metric__value { font-size: 17pt; white-space: nowrap; }
+}
+@media print {
+  /* 연락처 위 선이 본문 폭보다 넓게 그어지므로 안쪽 폭에 맞춘다 */
+  .print-full .contact { border-top: 0; }
+  .print-full .contact > .wrap { border-top: 2px solid var(--c-accent); padding-top: 3mm; }
+}
+@media print {
+  .print-full .contact > .wrap { border-top: 0; padding-top: 0; }
+  .print-full .contact > .wrap::before { content: ""; display: block; border-top: 2px solid var(--c-accent); margin-bottom: 3mm; }
 }

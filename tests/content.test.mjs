@@ -7,13 +7,13 @@ import { loadPortfolio, ROOT, DATA_FILES } from "./load-data.mjs";
 
 const P = loadPortfolio();
 const byId = (id) => P.projects.find((p) => p.id === id);
-const FEATURED = ["noti", "contest", "veriorder", "agentpool", "steel", "tw-web", "tw-mobile"];
+const FEATURED = ["noti", "contest", "ieum", "veriorder", "agentpool", "steel", "tw-web", "tw-mobile"];
 
 test("관점 4개와 순서가 결정 D13~D16과 같다", () => {
   const order = Object.fromEntries(P.roles.map((r) => [r.id, r.order]));
   assert.deepEqual(Object.keys(order), ["all", "ax", "data", "sw"]);
   assert.deepEqual(order.all, FEATURED);
-  assert.deepEqual(order.ax, ["agentpool", "noti", "veriorder", "contest", "tw-web", "tw-mobile"]);
+  assert.deepEqual(order.ax, ["ieum", "veriorder", "noti", "agentpool", "contest", "tw-web", "tw-mobile"]);
   assert.deepEqual(order.data, ["steel", "okm", "gyeongnam"]);
   assert.deepEqual(order.sw, ["contest", "tw-web", "tw-mobile", "noti"]);
 });
@@ -62,7 +62,7 @@ test("관점마다 '막혔던 순간' 앞 3건이 사용자가 고른 대로다"
   const picks = Object.fromEntries(P.roles.map((r) => [r.id, r.debug]));
   assert.deepEqual(picks, {
     all: ["veriorder-gmail", "agentpool-format", "noti-hallucination"],
-    ax: ["agentpool-format", "noti-hallucination", "veriorder-mail-purpose"],
+    ax: ["agentpool-format", "ieum-speed", "noti-hallucination"],
     data: ["steel-shift", "steel-timestamp", "steel-chatbot"],
     sw: ["contest-admin-guard", "contest-oracle-env", "tw-mobile-auth"],
   });

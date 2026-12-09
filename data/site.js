@@ -28,11 +28,11 @@ window.PORTFOLIO = {
       label: "AI, AX, 서비스 기획",
       intro: "문제를 먼저 정의하고 AI가 맡을 일과 사람이 결정할 일을 나눠 설계합니다. LLM 에이전트와 RAG를 직접 구현합니다.",
       proof: [
-        "LangGraph로 질문에 맞는 도구를 고르는 에이전트를 설계했습니다. LLaMA 계열 30B 한국어 모델을 서빙했습니다.",
-        "AI는 읽고 코드는 계산하고 사람이 결정하는 주문 메일 업무 도구를 팀장으로 만들었습니다.",
-        "13개 현업 부서의 업무 프로세스를 분석해 AI 적용 과제 6건을 도출하고 PoC까지 구체화했습니다.",
+        "LS이모빌리티솔루션 EV 릴레이의 고객 요구와 시험 문서를 AI가 대조해 검증 누락의 근거와 보완 시험을 제시하는 서비스를 팀장으로 기획, 개발했습니다.",
+        "Claude API와 LangGraph로 주문 메일 업무 도구와 도구를 고르는 에이전트를 만들고 배포했습니다.",
+        "사내 공지 문제를 임직원 73명 설문으로 정의하고 RAG 챗봇으로 구현해 도입 검토 의견을 받았습니다.",
       ],
-      order: ["agentpool", "ieum", "noti", "veriorder", "contest", "tw-web", "tw-mobile"],
+      order: ["ieum", "veriorder", "noti", "agentpool", "contest", "tw-web", "tw-mobile"],
       debug: ["agentpool-format", "ieum-speed", "noti-hallucination"],
     },
     {

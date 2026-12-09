@@ -81,3 +81,5 @@
   .flow__row { grid-template-columns: 1fr; row-gap: var(--s-2); }
   .flow__step + .flow__step::before { content: none; }
 }
+/* 기술 줄은 인쇄에서만 첫머리에 보인다(맨 끝 섹션이 한 줄만 다음 쪽으로 넘어가는 것을 막음) */
+.d-tech-line { display: none; }

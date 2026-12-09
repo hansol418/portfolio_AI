@@ -6,6 +6,9 @@
   const pdfFor = { role: (r) => `pdf/role-${r.id}.pdf`, onepager: "pdf/onepager-all.pdf", project: (id) => `pdf/project-${id}.pdf` };
   const roleLink = (r) => P.site.url + (r.id === "all" ? "" : `?role=${r.id}`);
   let currentRole = P.roles[0];
+  // 제출용 PDF: 앞 4개 프로젝트는 상세 PDF를 따로 붙이므로 첫 화면에서는 나머지를 '그 외 프로젝트'로만 보인다
+  const SUBMIT = new URLSearchParams(location.search).get("print") === "submit";
+  const DETAILED = 4;
   // 상세 페이지에서 돌아오거나 다음 프로젝트로 넘어가도 고른 관점이 유지되게 주소에 함께 넘긴다
   const detailHref = (id) => `project.html?id=${esc(id)}${currentRole.id === "all" ? "" : `&role=${currentRole.id}`}`;
 
@@ -55,8 +58,9 @@
 
   function renderOthers(role) {
     const shown = new Set(role.order);
-    $("#others").innerHTML = P.others.map((o) => (o.projectId ? { ...byId(o.projectId), id: o.projectId } : o))
-      .filter((o) => !shown.has(o.id))
+    const absolute = (id) => ({ ...byId(id), links: [{ label: "상세 보기", url: `${P.site.url}project.html?id=${id}` }] });
+    const rest = P.others.map((o) => (o.projectId ? { ...byId(o.projectId), id: o.projectId } : o)).filter((o) => !shown.has(o.id));
+    $("#others").innerHTML = (SUBMIT ? role.order.slice(DETAILED).concat(P.projects.filter((x) => x.tier === "featured" && !shown.has(x.id)).map((x) => x.id)).map(absolute).concat(rest) : rest)
       .map((o) => `<li class="other card"><p class="label">${esc(o.period)}, ${esc(o.kind)}</p>
         <h4>${esc(o.name)}</h4><p>${esc(o.easy)}</p>
         <p class="muted">${esc(o.result || o.roleLine || "")}</p>
@@ -124,6 +128,10 @@
   function init() {
     const print = new URLSearchParams(location.search).get("print");
     if (print) document.documentElement.classList.add(`print-${print}`);
+    if (SUBMIT) {
+      document.documentElement.classList.add("print-full");
+      $("#projects-title").textContent = "그 외 프로젝트";
+    }
     $("#hero-sub").textContent = P.site.subline;
     $("#roles").innerHTML = P.roles.map((r) => `<button type="button" data-role="${r.id}" aria-pressed="false">${esc(r.label)}</button>`).join("");
     window.Sections.renderAll();
