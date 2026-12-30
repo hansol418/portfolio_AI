@@ -165,10 +165,10 @@
   /* 05 기록: 2열로 되돌리고 날짜 칸만 좁힌다 */
   .print-full .records { grid-template-columns: 1fr 1fr; gap: 4mm; }
   .print-full .records > div { padding: 4mm; }
-  .print-full .rows li, .print-full .skills div { grid-template-columns: 19mm 1fr; gap: 2mm; padding: 1mm 0; }
+  .print-full .rows li, .print-full .skills div { grid-template-columns: 19mm 1fr; gap: 2mm; padding: 0.6mm 0; }
   /* 06 연락처 */
   /* 연락처는 내용이 짧아 새 쪽 대신 기록 쪽 아래에 남색 선으로 구분해 붙인다 */
-  .print-full .contact { margin-top: 6mm; padding-top: 4mm; break-inside: avoid; }
+  .print-full .contact { margin-top: 4mm; padding-top: 3mm; break-inside: avoid; }
   .print-full .contact h2 { font-size: 16pt; margin: 0 0 2mm; }
   .print-full .contact__list { margin: 0; }
   .print-full .contact__list li { padding-block: 1.5mm; }

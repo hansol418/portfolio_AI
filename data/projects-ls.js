@@ -99,7 +99,7 @@
       contribution: "50%",
       roleLine: "기획 문서, AI 메일 처리 파이프라인, LangGraph 챗봇, Gmail 송수신, 단가 분석",
       metrics: [
-        { value: "93 / 208", label: "내가 올려 머지된 PR / 팀 전체", badge: "확인함", note: "GitHub PR 기록, 2026-11-13 기준" },
+        { value: "97 / 217", label: "내가 올려 머지된 PR / 팀 전체", badge: "확인함", note: "GitHub PR 기록, 2026-12-30 기준" },
         { value: "1,051", label: "자동 시험 (팀 저장소)", badge: "팀", note: "서버 849, 화면 202, 2026-10-30 기준" },
         { value: "22개", label: "운영 주소 스모크 점검 항목", badge: "확인함" },
         { value: "17개", label: "버그 수정 전에 먼저 쓴 실패 시험", badge: "확인함" },
@@ -163,7 +163,10 @@
         "\"통과\"는 실제로 실행한 결과만 적고 못 한 것은 미검증으로 남겼습니다.",
       ],
       tech: ["Next.js", "Python (Vercel 서버 함수)", "Supabase (Postgres, RLS)", "Claude API", "LangGraph", "Gmail API"],
-      links: [{ label: "서비스 열어 보기 (Google 로그인)", url: "https://veriorder.vercel.app" }],
+      links: [
+        { label: "서비스 열어 보기 (Google 로그인)", url: "https://veriorder.vercel.app" },
+        { label: "GitHub", url: "https://github.com/DH99-03/VeriOrder" },
+      ],
       shots: [
         shot("veriorder", 1, "VeriOrder Google 로그인 화면", "이메일로 들어온 주문을 AI가 읽고 사람이 검증한 뒤 등록"),
         shot("veriorder", 10, "단가 허용 오차와 시세 어댑터를 정하는 회사 설정", "회사 설정: 기준은 코드가 아니라 설정에"),
