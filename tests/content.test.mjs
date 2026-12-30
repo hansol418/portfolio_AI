@@ -146,3 +146,8 @@ test("섹션 안내 문장(대표 프로젝트, 막혔던 순간, 스토리)을 
   const text = readFileSync(join(ROOT, "index.html"), "utf8") + readFileSync(join(ROOT, "js/render-sections.js"), "utf8");
   for (const s of ["무엇을 만들었는지 한 줄로", "개발을 몰라도 읽히도록", "배운 것을 직접 배포해 보고"]) assert.ok(!text.includes(s), `'${s}' 문장이 남아 있음`);
 });
+
+test("받기용 PDF의 링크는 내 컴퓨터 주소(localhost)가 아니다", () => {
+  const bad = readdirSync(join(ROOT, "pdf")).filter((f) => readFileSync(join(ROOT, "pdf", f)).includes("localhost"));
+  assert.deepEqual(bad, []);
+});

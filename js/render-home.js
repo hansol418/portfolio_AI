@@ -7,10 +7,12 @@
   const roleLink = (r) => P.site.url + (r.id === "all" ? "" : `?role=${r.id}`);
   let currentRole = P.roles[0];
   // 제출용 PDF: 앞 4개 프로젝트는 상세 PDF를 따로 붙이므로 첫 화면에서는 나머지를 '그 외 프로젝트'로만 보인다
-  const SUBMIT = new URLSearchParams(location.search).get("print") === "submit";
+  const PRINT = new URLSearchParams(location.search).get("print");
+  const SUBMIT = PRINT === "submit";
   const DETAILED = 4;
   // 상세 페이지에서 돌아오거나 다음 프로젝트로 넘어가도 고른 관점이 유지되게 주소에 함께 넘긴다
-  const detailHref = (id) => `project.html?id=${esc(id)}${currentRole.id === "all" ? "" : `&role=${currentRole.id}`}`;
+  // PDF는 로컬 서버에서 만들므로 상대 주소를 쓰면 localhost가 박힌다. 인쇄할 때는 공개 주소를 쓴다
+  const detailHref = (id) => `${PRINT ? P.site.url : ""}project.html?id=${esc(id)}${currentRole.id === "all" ? "" : `&role=${currentRole.id}`}`;
 
   // 카드에는 숫자 두 칸만 두고 나머지는 상세 페이지에서 보여 준다
   function metricsHTML(metrics) {
@@ -126,8 +128,7 @@
   }
 
   function init() {
-    const print = new URLSearchParams(location.search).get("print");
-    if (print) document.documentElement.classList.add(`print-${print}`);
+    if (PRINT) document.documentElement.classList.add(`print-${PRINT}`);
     if (SUBMIT) {
       document.documentElement.classList.add("print-full");
       $("#projects-title").textContent = "그 외 프로젝트";
